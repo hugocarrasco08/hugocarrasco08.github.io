@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070f20">
+<meta name="robots" content="noindex">
+<title>ATLAS</title>
+<link rel="icon" type="image/png" href="icono-apple.png">
+<link rel="apple-touch-icon" href="icono-apple.png">
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; background: #070f20; color: #e8eef7; font: 17px/1.5 system-ui, sans-serif; text-align: center; }
+  img { width: 128px; border-radius: 29px; }
+  h1 { margin: 10px 0 0; font-size: 26px; }
+  p { margin: 0; max-width: 30ch; color: #a3b3c9; }
+  a { padding: 12px 22px; border-radius: 12px; background: #68f5df; color: #06231f; font-weight: 600; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<img src="icono-apple.png" alt="">
+<h1>ATLAS</h1>
+<p id="estado">Todavía no está en marcha.</p>
+<a id="abrir" hidden>Abrir</a>
+<script>
+  // Cuando la aplicación esté en marcha, basta con poner aquí su dirección (https://…).
+  const DESTINO = '';
+  if (DESTINO) {
+    const estado = document.getElementById('estado'), abrir = document.getElementById('abrir');
+    abrir.href = DESTINO;
+    estado.textContent = 'Conectando…';
+    fetch(DESTINO, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      .then(() => location.replace(DESTINO))
+      .catch(() => { estado.textContent = 'No contesta. Comprueba tu conexión y vuelve a probar.'; abrir.textContent = 'Probar de todas formas'; abrir.hidden = false; });
+  }
+</script>
+</body>
+</html>
